@@ -1,5 +1,4 @@
 import { createClient } from "@/lib/supabase/server";
-import { hasRole } from "@/lib/auth/roles";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -22,10 +21,10 @@ export default async function EditCaseStudyPage({
 
   const { data: userRow } = await supabase
     .from("users")
-    .select("role, roles")
+    .select("role")
     .eq("id", user.id)
     .single();
-  if (!hasRole(userRow, "company")) redirect("/dashboard");
+  if (userRow?.role !== "company") redirect("/dashboard");
 
   const { data: company } = await supabase
     .from("companies")

@@ -1,7 +1,6 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { hasRole } from "@/lib/auth/roles";
 import { revalidatePath } from "next/cache";
 
 export interface RubricRow {
@@ -29,10 +28,10 @@ async function requireCompany() {
 
   const { data: userRow } = await supabase
     .from("users")
-    .select("role, roles")
+    .select("role")
     .eq("id", user.id)
     .single();
-  if (!hasRole(userRow, "company")) throw new Error("Company account required");
+  if (userRow?.role !== "company") throw new Error("Company account required");
 
   const { data: company } = await supabase
     .from("companies")

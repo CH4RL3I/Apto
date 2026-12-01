@@ -1,5 +1,4 @@
 import { createClient } from "@/lib/supabase/server";
-import { hasRole } from "@/lib/auth/roles";
 import { NextResponse } from "next/server";
 import { sendInviteEmail } from "@/lib/email";
 import { CASE_STUDIES } from "@/lib/questionnaire/case-studies";
@@ -58,11 +57,11 @@ export async function POST(request: Request) {
 
   const { data: userRow } = await supabase
     .from("users")
-    .select("role, roles")
+    .select("role")
     .eq("id", user.id)
     .single();
 
-  if (!hasRole(userRow, "company")) {
+  if (userRow?.role !== "company") {
     return respond(request, wantsJson, 403, "Company account required");
   }
 

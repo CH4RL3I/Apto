@@ -1,7 +1,6 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { hasRole } from "@/lib/auth/roles";
 import { revalidatePath } from "next/cache";
 
 export interface InviteResult {
@@ -30,10 +29,10 @@ export async function sendInterviewInvite(
 
   const { data: userRow } = await supabase
     .from("users")
-    .select("role, roles")
+    .select("role")
     .eq("id", user.id)
     .single();
-  if (!hasRole(userRow, "company")) {
+  if (userRow?.role !== "company") {
     return { ok: false, error: "Company account required." };
   }
 
