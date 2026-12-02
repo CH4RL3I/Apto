@@ -44,3 +44,7 @@ End-to-end tests: `npm run test:e2e`.
 ## Team
 
 Built by [@CH4RL3I](https://github.com/CH4RL3I), [@selin71414](https://github.com/selin71414), [@janisfrancis](https://github.com/janisfrancis) and [@milenakurtiak](https://github.com/milenakurtiak) at NOVA SBE.
+
+## License
+
+MIT, see [LICENSE](LICENSE). All four team members agreed to it.
